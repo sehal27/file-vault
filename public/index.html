@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>File Vault</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Local storage</p>
+          <h1>File Vault</h1>
+        </div>
+        <label class="search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Name, tag, note, PDF...">
+        </label>
+      </section>
+
+      <section class="workspace">
+        <form id="uploadForm" class="upload-panel">
+          <h2>Add a file</h2>
+          <label class="drop-zone" for="fileInput">
+            <input id="fileInput" name="file" type="file" required>
+            <strong id="fileLabel">Choose a PDF, image, document, or any file</strong>
+            <span>Stored locally on this laptop</span>
+          </label>
+
+          <label>
+            Title
+            <input name="title" type="text" placeholder="Electricity bill April">
+          </label>
+
+          <label>
+            Tags
+            <input name="tags" type="text" placeholder="bill, college, certificate">
+          </label>
+
+          <label>
+            Notes
+            <textarea name="notes" rows="4" placeholder="Any detail that will help you find it later"></textarea>
+          </label>
+
+          <button type="submit">Store file</button>
+          <p id="status" class="status" role="status"></p>
+        </form>
+
+        <section class="files-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Stored files</h2>
+              <p id="summary">Loading...</p>
+            </div>
+            <button id="refreshButton" type="button" class="secondary">Refresh</button>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="fileCardTemplate">
+      <article class="file-card">
+        <div class="file-icon"></div>
+        <div class="file-main">
+          <h3></h3>
+          <p class="meta"></p>
+          <p class="notes"></p>
+          <p class="tags"></p>
+        </div>
+        <div class="actions">
+          <a class="download">Download</a>
+          <button class="danger" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
